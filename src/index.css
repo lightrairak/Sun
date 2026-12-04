@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-handwriting: 'Mali', 'Anuphan', cursive, sans-serif;
+    --font-ui: 'Anuphan', 'Mali', sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-ui);
+    color: #5a3b4d;
+    background-color: #fff6fa;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* Pastel Kawaii Ambient Background */
+.kawaii-sky-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 209, 232, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 88% 14%, rgba(214, 236, 255, 0.72) 0%, transparent 44%),
+    radial-gradient(circle at 80% 82%, rgba(232, 217, 255, 0.68) 0%, transparent 48%),
+    radial-gradient(circle at 18% 85%, rgba(255, 243, 214, 0.68) 0%, transparent 46%),
+    linear-gradient(160deg, #fff6fa 0%, #fffaf4 48%, #f8f3ff 100%);
+}
+
+/* Candle flame flicker & sway */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: translateX(-50%) scale(0.95, 1.07) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.04, 0.94) rotate(-2.5deg);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translateX(-50%) scale(0.98, 1.04) rotate(1.5deg);
+    opacity: 0.98;
+  }
+}
+
+@keyframes flame-blow-wind {
+  0%, 100% {
+    transform: translateX(-50%) scale(0.82, 0.65) rotate(24deg) skewX(-14deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.68, 0.52) rotate(34deg) skewX(-20deg);
+    opacity: 0.5;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate(-50%, 0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.65;
+  }
+  60% {
+    transform: translate(calc(-50% + 7px), -26px) scale(1.15) rotate(10deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(calc(-50% - 6px), -54px) scale(1.65) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float-up-soft {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.85) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(24px) scale(1.1) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle-star {
+  0%, 100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-flame {
+  animation: flame-flicker 1.3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-flame-wind {
+  animation: flame-blow-wind 0.22s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-smoke {
+  animation: smoke-rise 2.4s ease-out forwards;
+}
+
+.animate-twinkle {
+  animation: twinkle-star 3.2s ease-in-out infinite;
+}
+
+.animate-bob {
+  animation: gentle-bob 4s ease-in-out infinite;
+}
+
+/* Stationery lined paper subtle pattern */
+.letter-paper-lines {
+  background-color: #fffdf7;
+  background-image:
+    radial-gradient(circle at top right, rgba(255, 224, 238, 0.25), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(226, 236, 255, 0.25), transparent 55%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 39px,
+      rgba(244, 184, 210, 0.22) 40px
+    );
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame,
+  .animate-flame-wind,
+  .animate-twinkle,
+  .animate-bob {
+    animation: none !important;
+  }
+}

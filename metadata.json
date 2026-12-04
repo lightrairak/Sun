@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Sanea 16th",
+  "description": "เซอร์ไพรส์วันเกิดอายุครบ 16 ปี สำหรับซาเนีย ในธีม Sanrio สไตล์ Kawaii",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
